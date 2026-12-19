@@ -158,12 +158,20 @@ async def leaderboard(interaction: discord.Interaction) -> None:
     )
 
 
+@COMMANDS.command(name="competeurkg", description="Affiche le poids de GrosDoudou.")
+async def kg_counter(interaction: discord.Interaction) -> None:
+    kg = f"{DATABASE.get_weight():.2f}".replace(".", ",")
+    await interaction.response.send_message(
+        f"⚖️ GrosDoudou pèse actuellement **{kg} kg**. Nourris-le avec `/nourrir` !"
+    )
+
+
 @COMMANDS.command(name="aide", description="Affiche les commandes de GrosDoudou.")
 async def help_command(interaction: discord.Interaction) -> None:
     await interaction.response.send_message(
         "**Commandes GrosDoudou**\n"
         "`/smash` défi · `/hug` câlin · `/pet` caresse · `/nourrir` repas ou faux croc\n"
-        "`/mascotte` image · "
+        "`/mascotte` image · `/competeurkg` son poids · "
         "`/profil` tes stats · `/classement` les meilleurs amis · `/aide` cette aide",
         ephemeral=True,
     )

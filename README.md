@@ -1,6 +1,6 @@
 # GrosDoudou 🧸
 
-Un bot Discord en Python avec huit commandes slash, une mascotte illustrée et des statistiques persistées dans SQLite.
+Un bot Discord en Python avec neuf commandes slash, une mascotte illustrée et des statistiques persistées dans SQLite.
 
 ## Commandes
 
@@ -10,6 +10,7 @@ Un bot Discord en Python avec huit commandes slash, une mascotte illustrée et d
 | `/hug` | Offre un câlin à GrosDoudou. |
 | `/pet` | Caresse GrosDoudou. |
 | `/nourrir` | Donne une nourriture à GrosDoudou ou lui fait faire un faux croc rigolo à un membre. |
+| `/competeurkg` | Affiche le poids de GrosDoudou (20 kg + 0,1 kg par point de faim donné). |
 | `/mascotte` | Affiche l’image de la mascotte. |
 | `/profil` | Consulte ses câlins, caresses, défis, faim et XP. |
 | `/classement` | Classe les membres selon leurs câlins et caresses. |
