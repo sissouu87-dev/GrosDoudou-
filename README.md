@@ -1,6 +1,6 @@
 # GrosDoudou 🧸
 
-Un bot Discord en Python avec sept commandes slash, une mascotte illustrée et des statistiques persistées dans SQLite.
+Un bot Discord en Python avec huit commandes slash, une mascotte illustrée et des statistiques persistées dans SQLite.
 
 ## Commandes
 
@@ -9,8 +9,9 @@ Un bot Discord en Python avec sept commandes slash, une mascotte illustrée et d
 | `/smash` | Défie GrosDoudou dans un match amical et comptabilise le défi. |
 | `/hug` | Offre un câlin à GrosDoudou. |
 | `/pet` | Caresse GrosDoudou. |
+| `/nourrir` | Donne une nourriture à GrosDoudou ou lui fait faire un faux croc rigolo à un membre. |
 | `/mascotte` | Affiche l’image de la mascotte. |
-| `/profil` | Consulte ses câlins, caresses et défis. |
+| `/profil` | Consulte ses câlins, caresses, défis, faim et XP. |
 | `/classement` | Classe les membres selon leurs câlins et caresses. |
 | `/aide` | Affiche la liste des commandes. |
 
@@ -48,6 +49,11 @@ d’intents privilégiés.
    nom lorsqu’il se connecte et synchronise ses commandes slash.
 
 Le processus doit rester un worker actif ; aucun port HTTP n’est requis.
+
+`/nourrir` accepte une seule option : `nourriture` ou `membre`. Une nourriture
+rapporte 10 points de faim et 5 XP ; le faux croc (le membre réapparaît
+immédiatement, indemne) rapporte 50 points de faim et 25 XP. Les gains et
+l’historique des repas sont conservés dans SQLite.
 
 ## Tests
 

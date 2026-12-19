@@ -54,6 +54,67 @@ async def pet(interaction: discord.Interaction) -> None:
     )
 
 
+@COMMANDS.command(
+    name="nourrir", description="Nourris GrosDoudou ou fais-le croquer un membre."
+)
+@app_commands.guild_only()
+@app_commands.describe(
+    nourriture="Quel bon petit plat GrosDoudou va-t-il manger ?",
+    membre="La victime consentante du faux croc de GrosDoudou !",
+)
+async def nourish(
+    interaction: discord.Interaction,
+    nourriture: app_commands.Range[str, 1, 50] | None = None,
+    membre: discord.Member | None = None,
+) -> None:
+    if (nourriture is None) == (membre is None):
+        await interaction.response.send_message(
+            "Choisis **une seule** option : une nourriture ou un membre à croquer !",
+            ephemeral=True,
+        )
+        return
+
+    if nourriture is not None:
+        if not nourriture.strip():
+            await interaction.response.send_message(
+                "La nourriture ne peut pas être vide.", ephemeral=True
+            )
+            return
+        food = discord.utils.escape_mentions(
+            discord.utils.escape_markdown(nourriture.strip())
+        )
+        hunger_gained, xp_gained = DATABASE.nourish(
+            interaction.user.id, food=nourriture
+        )
+        description = (
+            f"GrosDoudou engloutit **{food}** en trois bouchées… "
+            "il en a jusque sur les oreilles ! 🧸"
+        )
+    else:
+        assert membre is not None
+        member_name = discord.utils.escape_mentions(
+            discord.utils.escape_markdown(membre.display_name)
+        )
+        hunger_gained, xp_gained = DATABASE.nourish(
+            interaction.user.id,
+            member_id=membre.id,
+            member_name=membre.display_name,
+        )
+        description = (
+            f"GrosDoudou fait semblant de croquer **{member_name}**… "
+            "POUF ! La personne réapparaît aussitôt, parfaitement indemne. "
+            "GrosDoudou, lui, rote un petit nuage de confettis ! 🎉"
+        )
+
+    await interaction.response.send_message(
+        embed=_mascot_embed(
+            "Miam !",
+            description + f"\n\n**+{hunger_gained} faim · +{xp_gained} XP**",
+        ),
+        file=discord.File(MASCOT_PATH, filename="grosdoudou.png"),
+    )
+
+
 @COMMANDS.command(name="mascotte", description="Affiche la mascotte GrosDoudou.")
 async def mascot(interaction: discord.Interaction) -> None:
     await interaction.response.send_message(
@@ -68,7 +129,8 @@ async def profile(interaction: discord.Interaction) -> None:
     await interaction.response.send_message(
         f"🧸 **Profil de {interaction.user.display_name}**\n"
         f"Câlins : **{stats['hugs']}** · Caresses : **{stats['pets']}** · "
-        f"Smashs : **{stats['smashes']}**",
+        f"Smashs : **{stats['smashes']}**\n"
+        f"Faim : **{stats['hunger']}** · XP : **{stats['xp']}**",
         ephemeral=True,
     )
 
@@ -96,7 +158,8 @@ async def leaderboard(interaction: discord.Interaction) -> None:
 async def help_command(interaction: discord.Interaction) -> None:
     await interaction.response.send_message(
         "**Commandes GrosDoudou**\n"
-        "`/smash` défi amical · `/hug` câlin · `/pet` caresse · `/mascotte` image\n"
+        "`/smash` défi · `/hug` câlin · `/pet` caresse · `/nourrir` repas ou faux croc\n"
+        "`/mascotte` image · "
         "`/profil` tes stats · `/classement` les meilleurs amis · `/aide` cette aide",
         ephemeral=True,
     )

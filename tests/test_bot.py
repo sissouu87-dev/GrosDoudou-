@@ -6,12 +6,32 @@ import bot
 
 
 class BotTests(unittest.TestCase):
-    def test_registers_seven_slash_commands(self) -> None:
+    def test_registers_eight_slash_commands(self) -> None:
         names = {command.name for command in bot.COMMANDS.get_commands()}
 
         self.assertEqual(
             names,
-            {"smash", "hug", "pet", "mascotte", "profil", "classement", "aide"},
+            {
+                "smash",
+                "hug",
+                "pet",
+                "nourrir",
+                "mascotte",
+                "profil",
+                "classement",
+                "aide",
+            },
+        )
+
+    def test_nourrir_has_optional_food_and_server_member_options(self) -> None:
+        command = bot.COMMANDS.get_command("nourrir")
+        self.assertIsNotNone(command)
+        schema = command.to_dict(bot.COMMANDS)
+
+        self.assertFalse(schema["dm_permission"])
+        self.assertEqual(
+            [(option["name"], option["type"], option["required"]) for option in schema["options"]],
+            [("nourriture", 3, False), ("membre", 6, False)],
         )
 
     def test_requires_token_from_environment(self) -> None:
