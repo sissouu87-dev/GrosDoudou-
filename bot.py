@@ -10,6 +10,7 @@ from database import Database
 
 ROOT = Path(__file__).resolve().parent
 MASCOT_PATH = ROOT / "assets" / "grosdoudou.png"
+NOURISH_IMAGE_PATH = ROOT / "assets" / "grosdoudou-nourrir.jpeg"
 DATABASE_PATH = os.getenv("DATABASE_PATH", str(ROOT / "data" / "grosdoudou.sqlite3"))
 
 BOT = discord.Client(intents=discord.Intents.default())
@@ -17,9 +18,11 @@ COMMANDS = app_commands.CommandTree(BOT)
 DATABASE = Database(DATABASE_PATH)
 
 
-def _mascot_embed(title: str, description: str) -> discord.Embed:
+def _mascot_embed(
+    title: str, description: str, image_filename: str = "grosdoudou.png"
+) -> discord.Embed:
     embed = discord.Embed(title=title, description=description, color=0xE8A6C8)
-    embed.set_image(url="attachment://grosdoudou.png")
+    embed.set_image(url=f"attachment://{image_filename}")
     return embed
 
 
@@ -110,8 +113,9 @@ async def nourish(
         embed=_mascot_embed(
             "Miam !",
             description + f"\n\n**+{hunger_gained} faim · +{xp_gained} XP**",
+            image_filename="grosdoudou-nourrir.jpeg",
         ),
-        file=discord.File(MASCOT_PATH, filename="grosdoudou.png"),
+        file=discord.File(NOURISH_IMAGE_PATH, filename="grosdoudou-nourrir.jpeg"),
     )
 
 
@@ -177,6 +181,10 @@ def main() -> None:
         raise RuntimeError("La variable d’environnement DISCORD_TOKEN est obligatoire.")
     if not MASCOT_PATH.is_file():
         raise FileNotFoundError(f"Image de mascotte introuvable : {MASCOT_PATH}")
+    if not NOURISH_IMAGE_PATH.is_file():
+        raise FileNotFoundError(
+            f"Image pour /nourrir introuvable : {NOURISH_IMAGE_PATH}"
+        )
     BOT.run(token)
 
 

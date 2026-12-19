@@ -42,6 +42,9 @@ class BotTests(unittest.TestCase):
     def test_mascot_asset_exists(self) -> None:
         self.assertTrue(bot.MASCOT_PATH.is_file())
 
+    def test_nourish_asset_exists(self) -> None:
+        self.assertTrue(bot.NOURISH_IMAGE_PATH.is_file())
+
 
 if __name__ == "__main__":
     unittest.main()
