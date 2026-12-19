@@ -141,6 +141,16 @@ class Database:
             )
         return hunger_gained, xp_gained
 
+    BASE_WEIGHT_KG = 20.0
+
+    def get_weight(self) -> float:
+        """Poids de GrosDoudou : 20 kg + 0,1 kg par point de faim donné (tous membres)."""
+        with self._connect() as connection:
+            (total,) = connection.execute(
+                "SELECT COALESCE(SUM(hunger_gained), 0) FROM feedings"
+            ).fetchone()
+        return round(self.BASE_WEIGHT_KG + int(total) / 100, 2)
+
     def get_leaderboard(self, limit: int = 10) -> list[tuple[int, int]]:
         if limit < 1:
             raise ValueError("La limite doit être positive.")
